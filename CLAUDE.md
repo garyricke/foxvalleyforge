@@ -43,7 +43,7 @@ Single-page website (`index.html`) for Fox Valley Forge SC, a youth soccer club.
 
 ### Intro Animation
 - Skip button always visible immediately (no delay)
-- Shows only once per calendar day via `localStorage` key `fvf_intro_seen`
+- Shows only once per calendar day via `localStorage` key `fvf_intro_seen` (TURNED OFF Nov 18 2026)
 
 ### Last git commit: `2f89e88` — Fix carousel continuing to scroll while leader modal is open
 
