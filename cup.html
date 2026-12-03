@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Forge Cup | Fox Valley Forge SC Spring Tournament</title>
-<meta name="description" content="The Forge Cup: June 4–6, 2027 at Stuart Sports Complex in Aurora, IL. A youth soccer tournament for boys and girls U8–U19, open to every club. Hosted by Fox Valley Forge SC.">
+<meta name="description" content="The Forge Cup: June 4–6, 2027 at Stuart Sports Complex in the Fox Valley. Boys and girls U8–U19, open to every club, three-game guarantee. Enter by January 31 and save $100 per team. Hosted by Fox Valley Forge SC.">
 <link rel="canonical" href="https://forgesoccerclub.com/cup">
 <meta property="og:title" content="The Forge Cup — Fox Valley Forge SC spring tournament">
-<meta property="og:description" content="June 4–6, 2027 · Stuart Sports Complex, Aurora, IL · Boys and girls U8–U19, open to every club.">
+<meta property="og:description" content="June 4–6, 2027 · Stuart Sports Complex · Boys and girls U8–U19, open to every club, three-game guarantee.">
 <meta property="og:image" content="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1200,h_630,c_pad,b_rgb:F7F4EE/v1791311807/forge/cup/designs/openai-foxfire-transparent.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="https://res.cloudinary.com/dsbllwpbh/image/upload/v1791313144/forge/cup/designs/foxfire-mark.svg">
@@ -78,6 +78,27 @@ section.alt{background:var(--paper-2)}
 .sec-head h2{font-size:clamp(28px,4vw,40px);text-transform:uppercase;color:var(--navy);margin:0 0 10px;line-height:1.08}
 .sec-head p{margin:0;color:var(--ink-2)}
 
+/* early entry, address, what teams get, rules */
+.early{display:flex;gap:10px;align-items:flex-start;margin:22px 0 0;max-width:46ch;padding:12px 16px;border-radius:10px;background:rgba(197,160,89,.14);box-shadow:inset 0 0 0 1px rgba(197,160,89,.5);color:#fff;font-size:16px;line-height:1.45}
+.early .icon-sm{color:var(--gold);margin-top:3px;flex:none}
+.early strong{color:var(--gold)}
+.fact p.addr{font-family:inherit;font-size:14.5px;color:var(--ink-2);line-height:1.4;margin-top:4px}
+.gets-wrap{padding:48px 0 0}
+.gets-title{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);font-family:Oswald,sans-serif;font-weight:500;margin:0 0 14px}
+.gets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gets li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:12px;padding:18px 20px}
+.gets .icon{color:var(--navy);flex:none;margin-top:2px}
+.gets b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:21px;color:var(--navy);line-height:1.2;text-transform:uppercase}
+.gets span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:3px;text-wrap:pretty}
+.rules-link{display:flex;gap:14px;align-items:center;margin-top:28px;padding:18px 22px;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink-2)}
+.rules-link .icon{color:var(--crimson);flex:none}
+.rules-link span{flex:1;text-wrap:pretty}
+.rules-link b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:20px;color:var(--navy);text-transform:uppercase}
+.rules-link em{font-style:normal;font-family:Oswald,sans-serif;color:var(--crimson);white-space:nowrap}
+.rules-link:hover{border-color:var(--navy)}
+.btn-outline{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn-outline:hover{background:rgba(0,27,68,.05)}
+
 /* divisions & fees */
 .fees{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .fees th,.fees td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--rule)}
@@ -133,11 +154,13 @@ footer p{margin:0 0 6px}
   .hero-emblem{grid-row:1;height:240px;width:auto}
   .facts{grid-template-columns:1fr 1fr}
   .dates{grid-template-columns:1fr 1fr}
-  .reg,.cols{grid-template-columns:1fr}
+  .reg,.cols,.gets{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .wrap,.wrap-wide{padding:0 16px}
   section{padding:52px 0}
+  .rules-link{flex-wrap:wrap}
+  .rules-link em{flex-basis:100%;padding-left:38px}
   .hero .wrap-wide{padding-top:40px;padding-bottom:64px}
   .facts{grid-template-columns:1fr}
   .dates{grid-template-columns:1fr}
@@ -159,13 +182,14 @@ footer p{margin:0 0 6px}
 <header class="hero">
   <div class="wrap-wide">
     <div>
-      <p class="eyebrow">June&nbsp;4–6, 2027 &nbsp;·&nbsp; Aurora, Illinois</p>
+      <p class="eyebrow">June&nbsp;4–6, 2027 &nbsp;·&nbsp; Stuart Sports&nbsp;Complex</p>
       <h1>The Forge <span>Cup</span></h1>
       <p class="standfirst">Three days of youth soccer at Stuart Sports Complex for boys and girls U8 through U19, open to every club. Hosted by Fox Valley Forge&nbsp;SC.</p>
       <div class="ctas">
         <a class="btn" href="https://system.gotsport.com/event_regs/0507dafce2" target="_blank" rel="noopener">Register your team →</a>
         <a class="btn btn-ghost" href="#divisions">Divisions &amp; fees</a>
       </div>
+      <p class="early" data-expires="2027-01-31"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><path d="M7 7h.01"/></svg><span><strong>Early entry:</strong> apply by January&nbsp;31 and save $100 per team, taken off automatically at&nbsp;checkout.</span></p>
     </div>
     <img class="hero-emblem" alt="The Forge Cup mark: a crimson and navy flame with a fox looking up at a gold ball" src="https://res.cloudinary.com/dsbllwpbh/image/upload/v1791313146/forge/cup/designs/foxfire-mark-keyline.svg" width="433" height="779">
   </div>
@@ -179,7 +203,7 @@ footer p{margin:0 0 6px}
     </div>
     <div class="fact">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      <div><h3>Where</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Stuart+Sports+Complex+Aurora+IL" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Stuart Sports Complex, Aurora,&nbsp;IL</a></p></div>
+      <div><h3>Where</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Stuart+Sports+Complex%2C+Montgomery%2C+IL+60538" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Stuart Sports&nbsp;Complex</a></p><p class="addr">US Route 30 at Griffin Drive, Montgomery, IL&nbsp;60538</p></div>
     </div>
     <div class="fact">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -191,6 +215,17 @@ footer p{margin:0 0 6px}
     </div>
   </div>
 </div>
+
+<section class="gets-wrap" aria-labelledby="gets-h">
+  <div class="wrap-wide">
+    <h2 id="gets-h" class="gets-title">What every team&nbsp;gets</h2>
+    <ul class="gets">
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><b>Three-game guarantee</b><span>Every team plays at least three&nbsp;matches.</span></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M9 18h6"/></svg><div><b>Flighted brackets</b><span>Upper, Middle and Lower flights at most age&nbsp;groups.</span></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><div><b>Awards</b><span>Champions and finalists in every scored&nbsp;division.</span></div></li>
+    </ul>
+  </div>
+</section>
 
 <section id="divisions">
   <div class="wrap-wide">
@@ -209,7 +244,7 @@ footer p{margin:0 0 6px}
         <tr><td>U15&nbsp;–&nbsp;U19</td><td>11v11<small>Roster up to 22, 18&nbsp;dressed</small></td><td class="fee">$925</td></tr>
       </tbody>
     </table>
-    <p class="note">Age groups follow the 2026–27 seasonal year (birth years August&nbsp;1 to July&nbsp;31). Your card isn't charged until your team is accepted. Bringing five or more teams? Contact the Tournament Director before you&nbsp;apply.</p>
+    <p class="note">Age groups follow the 2026–27 seasonal year (birth years August&nbsp;1 to July&nbsp;31). Your card isn't charged until your team is accepted.<span data-expires="2027-01-31"> Teams that apply by January&nbsp;31 save $100, taken off automatically at&nbsp;checkout.</span> Bringing five or more teams? Contact the Tournament Director before you&nbsp;apply.</p>
   </div>
 </section>
 
@@ -220,6 +255,7 @@ footer p{margin:0 0 6px}
       <h2>From application to kickoff</h2>
     </div>
     <ol class="dates">
+      <li class="key early-date" data-expires="2027-01-31"><b>Jan&nbsp;31</b><span>Early entry: apply by today and save $100 per&nbsp;team</span></li>
       <li class="key"><b>May&nbsp;7</b><span>Applications close</span></li>
       <li><b>May&nbsp;10</b><span>Final acceptance decisions (notices go out on a rolling&nbsp;basis)</span></li>
       <li class="key"><b>May&nbsp;14</b><span>Payment due. Unpaid teams may be released from the&nbsp;bracket.</span></li>
@@ -253,6 +289,7 @@ footer p{margin:0 0 6px}
         <p style="margin:0">The hotel list and booking link will be posted on the GotSport registration&nbsp;page.</p>
       </div>
     </div>
+    <a class="rules-link" href="/cup/rules" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M8 13h8M8 17h5"/></svg><span><b>Tournament rules</b> Eligibility, check-in documents, match format, tiebreakers and refunds (PDF)</span><em>Read the rules&nbsp;→</em></a>
   </div>
 </section>
 
@@ -271,15 +308,18 @@ footer p{margin:0 0 6px}
           <li><b>2</b><span>Once you're accepted, your card is charged. Payment is due May&nbsp;14.</span></li>
           <li><b>3</b><span>Brackets post May&nbsp;21 and schedules May&nbsp;28. Check in online by June&nbsp;1.</span></li>
         </ul>
-        <a class="btn btn-navy" href="https://system.gotsport.com/event_regs/0507dafce2" target="_blank" rel="noopener">Register →</a>
+        <div class="ctas">
+          <a class="btn btn-navy" href="https://system.gotsport.com/event_regs/0507dafce2" target="_blank" rel="noopener">Register →</a>
+          <a class="btn btn-outline" href="/cup/rules" target="_blank" rel="noopener">Tournament rules (PDF)</a>
+        </div>
       </div>
       <aside class="contact-card">
         <h3>Karim Hussain</h3>
         <p class="role">Tournament Director</p>
-        <p>Questions about divisions, travel or fees, or entering five or more teams? Karim can&nbsp;help.</p>
-        <a href="mailto:karim.hussain@forgesoccerclub.com">
+        <p>Questions about divisions, travel or fees, or entering five or more teams? Email the tournament&nbsp;team.</p>
+        <a href="mailto:tournaments@forgesoccerclub.com">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          karim.hussain@forgesoccerclub.com
+          tournaments@forgesoccerclub.com
         </a>
       </aside>
     </div>
@@ -296,5 +336,10 @@ footer p{margin:0 0 6px}
   </div>
 </footer>
 
+<script>
+/* Early-entry bits hide themselves after Jan 31 2027 (local date). */
+(function(){var t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-expires]').forEach(function(el){if(el.getAttribute('data-expires')<d)el.remove();});})();
+</script>
 </body>
 </html>
