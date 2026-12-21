@@ -8,3 +8,7 @@
 # Old staging copy of the homepage: out of date, send visitors to the real one
 /index-stage       /  301!
 /index-stage.html  /  301!
+
+# Partner pitch deck PDFs (Dec 2026 export)
+/pitch-deck.pdf        https://res.cloudinary.com/dsbllwpbh/raw/upload/v1797870188/forge/pitch-deck/forge-partner-pitch-deck-2026-12.pdf  302
+/pitch-deck-hires.pdf  https://res.cloudinary.com/dsbllwpbh/raw/upload/v1797870189/forge/pitch-deck/forge-partner-pitch-deck-2026-12-hires.pdf  302
