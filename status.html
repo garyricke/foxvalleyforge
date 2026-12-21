@@ -186,7 +186,7 @@ h1,h2,h3,h4{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
         </div>
         <div class="block-bal">
           <b id="hrs-left">—</b>
-          <small>Hours Remaining</small>
+          <small id="left-label">Hours Remaining</small>
         </div>
       </div>
       <div class="meter"><i id="meter-fill"></i></div>
@@ -446,9 +446,10 @@ h1,h2,h3,h4{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
 
   fetch('data/hours.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
     var used = d.used, left = Math.max(0, d.remaining), pct = Math.min(100, used / d.block.hours * 100);
-    document.getElementById('hrs-used').textContent = used.toFixed(1);
-    document.getElementById('hrs-left').textContent = left.toFixed(1);
-    document.getElementById('hrs-pct').textContent  = Math.round(pct) + '%';
+    document.getElementById('hrs-used').textContent = String(used);
+    document.getElementById('hrs-left').textContent = String(d.remaining < 0 ? -d.remaining : left);
+    if (d.remaining < 0) document.getElementById('left-label').textContent = 'Hours Over';
+    document.getElementById('hrs-pct').textContent  = d.remaining < 0 ? 'block of ' + d.block.hours : Math.round(pct) + '%';
     requestAnimationFrame(function(){
       document.getElementById('meter-fill').style.width = pct.toFixed(1) + '%';
     });

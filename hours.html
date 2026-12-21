@@ -98,6 +98,7 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
 .row .w{font-size:.93rem;color:var(--navy-90)}
 .row .tag{display:inline-block;font-family:var(--font-h);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8a6d2f;background:var(--gold-light);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:20px;padding:1px 8px;margin-bottom:4px}
 .row .h{font-family:var(--font-h);font-size:.95rem;text-align:right;color:var(--navy)}
+.mark{padding:12px 18px;background:var(--crimson);color:#fff;font-weight:600;font-size:.92rem;text-wrap:pretty}
 .row.disc{background:var(--gold-light)}
 .row.disc .tag{color:#fff;background:var(--crimson);border-color:var(--crimson)}
 .row.disc .h{color:var(--crimson)}
@@ -198,14 +199,14 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
         </div>
         <div class="block-bal">
           <b id="hrs-left">—</b>
-          <small>Hours Remaining</small>
+          <small id="left-label">Hours Remaining</small>
         </div>
       </div>
       <div class="meter" role="img" id="meter" aria-label=""><i id="meter-fill"></i></div>
       <div class="block-meta">
         <span><b id="hrs-used">—</b> hours used (<span id="hrs-pct">—</span>)</span>
         <span id="disc-meta" hidden><b id="hrs-worked">—</b> worked, less a <b id="hrs-disc">—</b> discount</span>
-        <span><b id="val-used">—</b> of the block’s value</span>
+        <span id="val-meta"><b id="val-used">—</b> of the block’s value</span>
         <span><b id="sessions">—</b> work sessions</span>
         <span>Updated <b id="updated">—</b></span>
       </div>
@@ -216,7 +217,7 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
 <main class="wrap">
   <section class="sec">
     <div class="sec-h"><h2>Where the hours went</h2></div>
-    <p class="sec-note">Hours worked, by project, with discounts listed separately underneath. Select a project to see its sessions below. A session that covered two projects is counted under its main one.</p>
+    <p class="sec-note">Hours worked, by project, with discounts listed separately underneath. Select a project to see its sessions below. A session that covered two projects is counted under its&nbsp;main&nbsp;one.</p>
     <div class="bars" id="bars"></div>
   </section>
 
@@ -248,11 +249,12 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
 
   fetch('data/hours.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     data=d;
-    var b=d.block, used=d.used, left=Math.max(0,d.remaining), pct=Math.min(100,used/b.hours*100);
+    var b=d.block, used=d.used, over=Math.max(0,-d.remaining), left=Math.max(0,d.remaining), pct=Math.min(100,used/b.hours*100);
     document.getElementById('block-title').textContent=b.hours+'-Hour Pre-Pay · $'+b.price.toLocaleString();
-    document.getElementById('hrs-left').textContent=h(left);
+    document.getElementById('hrs-left').textContent=h(over||left);
+    if(over){ document.getElementById('left-label').textContent='Hours Over'; document.getElementById('val-meta').hidden=true; }
     document.getElementById('hrs-used').textContent=h(used);
-    document.getElementById('hrs-pct').textContent=Math.round(pct)+'%';
+    document.getElementById('hrs-pct').textContent=over?'block of '+b.hours:Math.round(pct)+'%';
     document.getElementById('val-used').textContent='$'+Math.round(used*b.rate).toLocaleString();
     document.getElementById('sessions').textContent=new Set(d.entries.map(function(e){ return e.id; })).size;  // split sessions count once
     // span of the engagement: first logged session through today, in weeks
@@ -260,14 +262,14 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
     var start=new Date(+first[0],+first[1]-1,+first[2]), today=new Date(); today.setHours(0,0,0,0);
     var weeks=Math.max(1,Math.round((today-start)/6048e5));
     var fmt=function(x,yr){ return MONTHS[x.getMonth()]+' '+x.getDate()+(yr?', '+x.getFullYear():''); };
-    document.getElementById('block-span').innerHTML='Maintenance running <b>'+fmt(start)+' – '+fmt(today,true)+'</b> · <b>'+weeks+' weeks</b>';
+    document.getElementById('block-span').innerHTML='Maintenance running <b>'+fmt(start)+' – '+fmt(today,true)+'</b> · <b>'+weeks+'&nbsp;weeks</b>';
     if(d.discount>0){
       document.getElementById('hrs-worked').textContent=h(d.worked);
       document.getElementById('hrs-disc').textContent=h(d.discount)+'-hour';
       document.getElementById('disc-meta').hidden=false;
     }
     var u=new Date(d.updated); document.getElementById('updated').textContent=MONTHS[u.getMonth()]+' '+u.getDate();
-    document.getElementById('meter').setAttribute('aria-label',h(used)+' of '+b.hours+' hours used');
+    document.getElementById('meter').setAttribute('aria-label',h(used)+' of '+b.hours+' hours used'+(over?', '+h(over)+' over':''));
     if(left<=b.hours*0.15) document.getElementById('block').classList.add('low');
     requestAnimationFrame(function(){ document.getElementById('meter-fill').style.width=pct.toFixed(1)+'%'; });
     renderBars(); renderLog();
@@ -305,7 +307,11 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
         adj.map(function(a){
           return '<div class="sum-row disc"><span class="nm">'+esc(a.desc)+'</span><span class="val">−'+h(-a.hours)+' h</span></div>';
         }).join('')+
-        '<div class="sum-row total"><span class="nm">Charged to the block</span><span class="val">'+h(data.used)+' h</span></div>'+
+        (data.remaining<0 ?
+          '<div class="sum-row total"><span class="nm">Hours used</span><span class="val">'+h(data.used)+' h</span></div>'+
+          '<div class="sum-row"><span class="nm">Prepaid block</span><span class="val">−'+h(data.block.hours)+' h</span></div>'+
+          '<div class="sum-row"><span class="nm">Over the block</span><span class="val"><b>'+h(-data.remaining)+' h</b></span></div>' :
+          '<div class="sum-row total"><span class="nm">Charged to the block</span><span class="val">'+h(data.used)+' h</span></div>')+
         (adj.length||cred.length ? '<div class="sum-row absorbed"><span class="nm">Absorbed by Orbis Design<small>'+
           adj.map(function(a){ return h(-a.hours)+' hours ('+money(-a.hours*data.block.rate)+')'; }).concat(cred.map(function(c){ return 'reprint '+money(c.amount); })).join(' + ')+
           '</small></span><span class="val">'+money(adj.reduce(function(t,a){ return t-a.hours*data.block.rate; },0)+cred.reduce(function(t,c){ return t+c.amount; },0))+'</span></div>' : '')+
@@ -326,6 +332,9 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
     var adj=(data.adjustments||[]).map(function(a){ return {date:a.date,hours:a.hours,stream:a.stream,desc:a.desc,disc:true}; });
     var list=data.entries.concat(adj).filter(function(e){ return !filter||e.stream===filter; })
       .sort(function(a,b){ return a.date<b.date?1:a.date>b.date?-1:(b.disc?1:0)-(a.disc?1:0); });
+    // the session that first takes the running total (discounts included) past the block
+    var cum=0, firstOver=null;
+    if(data.remaining<0&&!filter) list.slice().reverse().some(function(e){ cum+=e.hours; if(cum>data.block.hours+1e-9){ firstOver=e; return true; } });
     var fs=document.getElementById('filter-state');
     fs.innerHTML=filter?('Showing '+esc(data.streams[filter])+' <button type="button" id="clear">Show all</button>'):'';
     if(filter) document.getElementById('clear').addEventListener('click',function(){
@@ -343,7 +352,8 @@ h1,h2,h3{font-family:var(--font-h);text-transform:uppercase;line-height:1.1}
         g.items.map(function(e){
           return '<div class="row'+(e.disc?' disc':'')+'"><div class="d">'+day(e.date)+'</div>'+
             '<div class="w"><span class="tag">'+(e.disc?'Discount':esc(data.streams[e.stream]||e.stream))+'</span><br>'+esc(e.desc)+'</div>'+
-            '<div class="h">'+(e.hours<0?'−'+h(-e.hours):h(e.hours))+' h</div></div>';
+            '<div class="h">'+(e.hours<0?'−'+h(-e.hours):h(e.hours))+' h</div></div>'+
+            (e===firstOver?'<div class="mark">The '+data.block.hours+' prepaid hours run out here. Everything above is the '+h(-data.remaining)+'&nbsp;hours&nbsp;over.</div>':'');
         }).join('');
     }).join('')||'<div class="empty">No sessions yet.</div>';
   }
