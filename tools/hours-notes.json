@@ -1,5 +1,5 @@
 {
-  "_readme": "Curated labels for Time-app entries on the Forge maintenance block. Keyed by Time-app entry id. 'stream' must be a key in 'streams'. Entries not listed here fall back to the entry's own summary/note and the 'site' stream. 'include' lists entry ids from other projects that draw down the block. Clockify logs by time block, so a session that touched two projects is filed under its main one. This file and data/hours.json are publicly readable — keep descriptions client-safe. Each entry is rounded to the nearest quarter hour. 'adjustments' are credits (negative hours) against a project, shown as discounts. 'credits' are out-of-pocket costs Orbis absorbed (dollars, not hours); shown under the project and in the totals. An entry can be split across projects with 'splits': [[stream, hours, desc], ...] — the parts must add up to the entry's rounded hours.",
+  "_readme": "Curated labels for Time-app entries on the Forge maintenance block. Keyed by Time-app entry id. 'stream' must be a key in 'streams'. Entries not listed here fall back to the entry's own summary/note and the 'site' stream. 'include' lists entry ids from other projects that draw down the block. Clockify logs by time block, so a session that touched two projects is filed under its main one. This file and data/hours.json are publicly readable — keep descriptions client-safe. Each entry is rounded to the nearest quarter hour. 'adjustments' are credits (negative hours) against a project, shown as discounts. 'credits' are out-of-pocket costs Orbis absorbed (dollars, not hours); shown under the project and in the totals. An entry can be split across projects with 'splits': [[stream, hours, desc], ...] — the parts must add up to the entry's rounded hours. 'exclude' lists entry ids filed under the Forge project that never count toward the block.",
   "include": [
     4019
   ],
@@ -217,10 +217,6 @@
       "media",
       "Trunk or Treat video in two versions, Halloween crest and download page"
     ],
-    "4222": [
-      "site",
-      "Athlete's Table partnership: planning meeting set up"
-    ],
     "4270": [
       "programs",
       "High School Winter Showcase added to Events"
@@ -290,5 +286,8 @@
         "Your Separation Season camps page built from Chris's brief; preview for Chris and Mike"
       ]
     ]
-  }
+  },
+  "exclude": [
+    4222
+  ]
 }

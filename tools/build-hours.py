@@ -37,9 +37,10 @@ def main():
     raw = json.load(urllib.request.urlopen(req))
 
     include = set(notes['include'])
+    exclude = set(notes.get('exclude', []))
     entries, unlabeled = [], []
     for e in raw:
-        if e['project_name'] != PROJECT and e['id'] not in include:
+        if e['id'] in exclude or (e['project_name'] != PROJECT and e['id'] not in include):
             continue
         label = notes['entries'].get(str(e['id']))
         if label is None:
