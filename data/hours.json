@@ -1,15 +1,15 @@
 {
- "updated": "2026-10-26T21:23Z",
+ "updated": "2026-12-21T17:08Z",
  "block": {
   "hours": 50,
   "rate": 80,
   "price": 4000,
   "opened": "2026-07-14"
  },
- "worked": 57.25,
+ "worked": 72.75,
  "discount": 10,
- "used": 47.25,
- "remaining": 2.75,
+ "used": 62.75,
+ "remaining": -12.75,
  "streams": {
   "cards": "Forge Fest trading cards",
   "golf": "Forge Golf Classic",
@@ -21,7 +21,7 @@
   "site": "Meetings, admin & site care",
   "cup": "Forge Cup tournament",
   "camps": "Built in the Offseason camps",
-  "media": "Homepage footage"
+  "media": "Video: homepage footage and Trunk or Treat"
  },
  "adjustments": [
   {
@@ -39,6 +39,83 @@
   }
  ],
  "entries": [
+  {
+   "id": 4433,
+   "date": "2026-12-21",
+   "hours": 1.5,
+   "stream": "media",
+   "desc": "New homepage hero video and Forge Moments section on a private preview; former board members off the pitch deck and its PDFs"
+  },
+  {
+   "id": 4338,
+   "date": "2026-12-03",
+   "hours": 0.75,
+   "stream": "cup",
+   "desc": "Forge Cup: Karim's five updates, rules PDF and early-entry discount"
+  },
+  {
+   "id": 4318,
+   "date": "2026-11-30",
+   "hours": 1.5,
+   "stream": "cup",
+   "desc": "Forge Cup page live, with fees, dates and GotSport registration"
+  },
+  {
+   "id": 4302,
+   "date": "2026-11-23",
+   "hours": 0.5,
+   "stream": "programs",
+   "desc": "Forge Futsal taken off Events at Bridgett's request"
+  },
+  {
+   "id": 4281,
+   "date": "2026-11-18",
+   "hours": 3.0,
+   "stream": "programs",
+   "desc": "Winter II registration opened; online store link and Forge Gear section; intro animation off"
+  },
+  {
+   "id": 4275,
+   "date": "2026-11-17",
+   "hours": 1.5,
+   "stream": "programs",
+   "desc": "Winter sessions updated for Taylor: Winter I underway, Winter II dates and prices"
+  },
+  {
+   "id": 4271,
+   "date": "2026-11-16",
+   "hours": 1.5,
+   "stream": "programs",
+   "desc": "High School Winter Showcase: short link, print-ready flyer and girls version"
+  },
+  {
+   "id": 4270,
+   "date": "2026-11-16",
+   "hours": 0.5,
+   "stream": "programs",
+   "desc": "High School Winter Showcase added to Events"
+  },
+  {
+   "id": 4192,
+   "date": "2026-10-30",
+   "hours": 2.0,
+   "stream": "media",
+   "desc": "Trunk or Treat video in two versions, Halloween crest and download page"
+  },
+  {
+   "id": 4164,
+   "date": "2026-10-26",
+   "hours": 0.75,
+   "stream": "site",
+   "desc": "Updates from the Oct 23 check-in: homepage leadership, meeting notes, hours page"
+  },
+  {
+   "id": 4163,
+   "date": "2026-10-26",
+   "hours": 2.0,
+   "stream": "media",
+   "desc": "Filmed Trunk or Treat (includes travel)"
+  },
   {
    "id": 4161,
    "date": "2026-10-24",
