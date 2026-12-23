@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-21T17:08Z",
+ "updated": "2026-12-23T14:25Z",
  "block": {
   "hours": 50,
   "rate": 80,
   "price": 4000,
   "opened": "2026-07-14"
  },
- "worked": 72.75,
+ "worked": 78.5,
  "discount": 10,
- "used": 62.75,
- "remaining": -12.75,
+ "used": 68.5,
+ "remaining": -18.5,
  "streams": {
   "cards": "Forge Fest trading cards",
   "golf": "Forge Golf Classic",
@@ -21,7 +21,9 @@
   "site": "Meetings, admin & site care",
   "cup": "Forge Cup tournament",
   "camps": "Built in the Offseason camps",
-  "media": "Video: homepage footage and Trunk or Treat"
+  "media": "Video: homepage footage and Trunk or Treat",
+  "coaches": "Coaches page",
+  "magazine": "Inside Forge club magazine"
  },
  "adjustments": [
   {
@@ -39,6 +41,55 @@
   }
  ],
  "entries": [
+  {
+   "id": 4448,
+   "date": "2026-12-23",
+   "hours": 0.75,
+   "stream": "cup",
+   "desc": "Forge Cup: card-or-check payment wording, GotSport fee and the December 22 rules"
+  },
+  {
+   "id": 4442,
+   "date": "2026-12-22",
+   "hours": 1.0,
+   "stream": "cup",
+   "desc": "Forge Cup: December 13 rules, U15 fee, 90-mile stay-to-play and hotels link put live"
+  },
+  {
+   "id": 4442,
+   "date": "2026-12-22",
+   "hours": 2.0,
+   "stream": "magazine",
+   "desc": "Sample January issue of Inside Forge (web and print) and a monthly production plan"
+  },
+  {
+   "id": 4435,
+   "date": "2026-12-21",
+   "hours": 1.0,
+   "stream": "coaches",
+   "desc": "Coaches page built from the club\u2019s Instagram photos and bios, on a private preview"
+  },
+  {
+   "id": 4435,
+   "date": "2026-12-21",
+   "hours": 0.5,
+   "stream": "cup",
+   "desc": "Forge Cup: fee table, stay-to-play and hotels updates on a preview for review"
+  },
+  {
+   "id": 4435,
+   "date": "2026-12-21",
+   "hours": 0.25,
+   "stream": "media",
+   "desc": "Asked for the original clips of six reels"
+  },
+  {
+   "id": 4435,
+   "date": "2026-12-21",
+   "hours": 0.25,
+   "stream": "site",
+   "desc": "Next maintenance block proposal"
+  },
   {
    "id": 4433,
    "date": "2026-12-21",

@@ -14,7 +14,9 @@
     "site": "Meetings, admin & site care",
     "cup": "Forge Cup tournament",
     "camps": "Built in the Offseason camps",
-    "media": "Video: homepage footage and Trunk or Treat"
+    "media": "Video: homepage footage and Trunk or Treat",
+    "coaches": "Coaches page",
+    "magazine": "Inside Forge club magazine"
   },
   "entries": {
     "3646": [
@@ -248,6 +250,10 @@
     "4433": [
       "media",
       "New homepage hero video and Forge Moments section on a private preview; former board members off the pitch deck and its PDFs"
+    ],
+    "4448": [
+      "cup",
+      "Forge Cup: card-or-check payment wording, GotSport fee and the December 22 rules"
     ]
   },
   "adjustments": [
@@ -288,6 +294,40 @@
         "camps",
         0.75,
         "Your Separation Season camps page built from Chris's brief; preview for Chris and Mike"
+      ]
+    ],
+    "4435": [
+      [
+        "coaches",
+        1.0,
+        "Coaches page built from the club’s Instagram photos and bios, on a private preview"
+      ],
+      [
+        "cup",
+        0.5,
+        "Forge Cup: fee table, stay-to-play and hotels updates on a preview for review"
+      ],
+      [
+        "media",
+        0.25,
+        "Asked for the original clips of six reels"
+      ],
+      [
+        "site",
+        0.25,
+        "Next maintenance block proposal"
+      ]
+    ],
+    "4442": [
+      [
+        "cup",
+        1.0,
+        "Forge Cup: December 13 rules, U15 fee, 90-mile stay-to-play and hotels link put live"
+      ],
+      [
+        "magazine",
+        2.0,
+        "Sample January issue of Inside Forge (web and print) and a monthly production plan"
       ]
     ]
   },
